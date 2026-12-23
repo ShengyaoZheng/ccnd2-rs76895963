@@ -1,0 +1,14 @@
+metric	value
+candidate_nonpal_proteins	1736
+proteins_in_scan	1637
+endpoints_scanned	2489
+tests_total	4074493
+hits_qglob_005	4880
+mhc_range_chr6_start	25000000
+mhc_range_chr6_end	34000000
+hits_nonmhc	3172
+nonmhc_hits_without_manifest_cases	9
+coloc_pairs_tested	3163
+coloc_pairs_h4_ge_080	1296
+ccnd2_endpoints_q05	44
+ccnd2_coloc_pairs	43

@@ -1,0 +1,2 @@
+Name	rsids	Chrom	Pos	effectAllele	otherAllele	ImpMAF	MAF	Beta	SE	Pval	F	N
+chr12:4275678:G:T	rs76895963	chr12	4275678	G	T	0.02219	0.02219	0.1929	0.022795	2.62e-17	71.61191082904594	46215.0

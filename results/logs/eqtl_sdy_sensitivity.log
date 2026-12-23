@@ -1,0 +1,4 @@
+Warning message:
+In coloc:::sdY.est(de$varbeta, de$MAF, de$N) :
+  estimating sdY from maf and varbeta, please directly supply sdY if known
+eQTL sdY sensitivity written: 45 rows

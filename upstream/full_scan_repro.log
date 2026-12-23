@@ -1,0 +1,50 @@
+Full raw-to-scan upstream reproduction log (CCND2 v5 final audit)
+Run date: 2026-12-23 (Asia/Shanghai); host: Linux x86_64, 4 CPUs, Python 3.12
+Isolation: each Python process launched with env -i (fresh environment, empty HOME directory,
+PATH set to standard system paths; PYTHONPATH pointed to the machine's existing pysam installation
+directory only because an empty HOME hides user site-packages). None of these sandbox paths appear
+in any packaged script.
+
+Step 0a. Build lead cis instruments from public UKB-PPP cis files:
+  python3 upstream/00_build_instruments.py --cis-dir <UKB_PPP_cis_dir> --windows upstream/inputs/windows.tsv --out instruments_built.tsv
+  Comparison: cmp instruments_built.tsv upstream/inputs/instruments.tsv
+  Result: INSTRUMENTS TSV BYTE IDENTICAL (2,044 rows x 14 columns, exit status 0 from cmp).
+
+Step 0b. Extract 1,736 non-palindromic F >= 10 instrument positions from all 2,489 FinnGen R12 release .gz files:
+  python3 upstream/00_extract_finngen.py --release <finngen_R12_release_dir> --instruments upstream/inputs/instruments.tsv --outdir outcome --threads 4
+  Result: extracted 2489 endpoints (all 2,489 release finngen_R12_*.gz files, including 20 dental endpoints absent from the 2,469-row manifest).
+  Comparison against reference outcome/*.tsv.gz: for all 2,489 files (sorted basenames matched 1:1), decompressed text compared character-for-character.
+  ALL 2489 OUTCOME FILES COMPARED; MISMATCHES = 0
+  (htslib printed non-fatal index-mtime warnings because .tbi timestamps were older than .gz files; all fetches succeeded and contents matched exactly.)
+
+Step 1. Run full phenome-wide cis-pQTL MR scan on the freshly extracted outcome files:
+  python3 upstream/01_phenome_scan.py --root <fresh_scan_root> --instruments upstream/inputs/instruments.tsv --threads 4
+  stdout:
+    tests 4074493 proteins 1637 phenos 2489
+    q_glob<0.05 4880
+  Comparison 1 (hits file, byte comparison):
+    cmp <fresh_scan_root>/res/hits_qglob005.tsv <reference>/res/hits_qglob005.tsv
+  Result: HITS TSV BYTE IDENTICAL (1,032,961 bytes; cmp exit status 0).
+  Comparison 2 (full scan table, 4,074,493 rows x 15 columns):
+    Aligned both tables on the unique primary key (oid, pheno): index equality True, 4,074,493 unique keys, symbol columns identical.
+    Compared all 12 numeric columns (k, k_inst, beta, se, p, Q, Qdf, Qp, sign_conc, q_glob, q_prot, q_pheno) with exact bit equality and matching NaN positions (Qp has NaN when k=1; string columns k/Qdf integer columns also exact):
+    column k: exact_equal_including_NaN_positions = True
+    column k_inst: exact_equal_including_NaN_positions = True
+    column beta: exact_equal_including_NaN_positions = True
+    column se: exact_equal_including_NaN_positions = True
+    column p: exact_equal_including_NaN_positions = True
+    column Q: exact_equal_including_NaN_positions = True
+    column Qdf: exact_equal_including_NaN_positions = True
+    column Qp: exact_equal_including_NaN_positions = True
+    column sign_conc: exact_equal_including_NaN_positions = True
+    column q_glob: exact_equal_including_NaN_positions = True
+    column q_prot: exact_equal_including_NaN_positions = True
+    column q_pheno: exact_equal_including_NaN_positions = True
+    Note: ties at p = 0.0 (numeric underflow) appear in a different row order because pandas default sort_values("p") uses unstable quicksort; after key alignment every cell value is bit-identical (MR_SCAN_ALL_4074493x15_VALUES_EXACT_EQUAL = True). hits_qglob005.tsv itself is byte-identical.
+
+Step 2. Rebuild CCND2 44-endpoint table from the freshly scanned full result:
+  python3 upstream/P1/08_build_endpoint_table.py --scan <fresh_scan_root>/res/mr_scan_finngen.tsv.gz --manifest upstream/inputs/finngen_R12_manifest.tsv --out rebuilt_table_s1_source.tsv
+  stdout: rows 44 q_glob<0.05 44
+  Result: rebuilt_table_s1_source.tsv equals derived_data/ccnd2_all_endpoints_counts.tsv with pandas DataFrame.equals == True (all 44 rows and 26 columns identical).
+
+ALL FULL UPSTREAM STEPS PASSED

@@ -1,0 +1,16 @@
+PASS: 44 phenome-wide endpoints with 29 risk-increasing and 15 protective 
+PASS: external MR table matches reference (k, beta, se, pval) within 1e-12 
+PASS: CCND2 +/-1 Mb locus exclusion verified on explicit GRCh38 coordinates 
+PASS: harmonised counts 268/3266/930 and palindromic |EAF difference| all <= 0.2 
+PASS: replication meta-analysis pooled OR and exact CI self-consistent 
+PASS: all seven SuSiE fits converged within iteration limits and non-empty CS 
+PASS: pQTL and pituitary each single CS with coloc.susie PP.H4 > 0.999999 at rs76895963 
+PASS: T2D-pituitary SuSiE primary rs76895963 pair H4 > 0.999999 and other pairs H4 < 1e-5 
+PASS: eQTL coloc.abf with sdY=1 gives PP.H4 > 0.99 at p12=1e-5 and > 0.95 at p12=1e-6 
+PASS: eQTL coloc.susie gives PP.H4 > 0.9999 with rs76895963 as both hits for all three pairings 
+PASS: winner's curse inflation at two-sided P=5e-8 cutoff positive and below 0.1% 
+PASS: all seven figures generated in EPS and TIFF formats and non-empty 
+PASS: coloc.abf H4 within [0,1] with expected SNP counts 2730 and 2244 
+PASS: strict cis instrument is unique rs76895963 and endocrine axis has 12 rows 
+PASS: eQTL sdY sensitivity table has 45 rows, sdY=1 matches main coloc.abf and sdY=0.75 p12=1e-6 H4 is 0.73-0.75 
+all numeric checks passed
